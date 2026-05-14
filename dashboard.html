@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Dashboard </title>
+    <link rel="stylesheet" href="dashboard-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside class="sidebar fade-in-left">
+        <div class="logo">My<span>Dashboard</span></div>
+        <nav class="menu">
+            <a href="#" class="active"><span>🏠</span> Dashboard</a>
+            <a href="#"><span>📦</span> My Inventory</a>
+            <a href="#"><span>📈</span> Analytics</a>
+            <a href="#"><span>💬</span> Messages</a>
+            <a href="#"><span>⚙️</span> Settings</a>
+        </nav>
+        <div class="logout-section">
+            <button onclick="logout()">Logout 🚪</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar fade-in">
+            <div class="welcome-text">
+                <h1 id="userGreeting">Welcome back, User!</h1>
+                <p>Here's what's happening with your assets today.</p>
+            </div>
+            <div class="user-profile">
+                <div class="avatar" id="userInitial">A</div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card waterfall">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <h3>Total Revenue</h3>
+                    <p>Rs 450,000</p>
+                </div>
+            </div>
+            <div class="stat-card waterfall">
+                <div class="stat-icon">👁️</div>
+                <div class="stat-info">
+                    <h3>Ad Views</h3>
+                    <p>12,405</p>
+                </div>
+            </div>
+            <div class="stat-card waterfall">
+                <div class="stat-icon">✉️</div>
+                <div class="stat-info">
+                    <h3>Inquiries</h3>
+                    <p>85 New</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="activity-section fade-in">
+            <h2>Recent Inventory</h2>
+            <div class="activity-card">
+                <p>No new inventory added. Start by listing your first asset!</p>
+                <button class="btn-add">+ Add New Product</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+   
+    const userName = localStorage.getItem('currentUser') || "Guest";
+    document.getElementById('userGreeting').innerText = `Welcome back, ${userName}!`;
+    document.getElementById('userInitial').innerText = userName.charAt(0).toUpperCase();
+
+
+    function logout() {
+        localStorage.removeItem('currentUser');
+        window.location.href = 'signup.html';
+    }
+
+    
+    const cards = document.querySelectorAll('.waterfall');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.2}s`;
+    });
+</script>
+</body>
+</html>

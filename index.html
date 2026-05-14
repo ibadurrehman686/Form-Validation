@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+        <div class="input-row">
+            <div class="input-group">
+                <input type="text" id="firstName" placeholder="First Name">
+                <span class="error" id="fNameError"></span>
+            </div>
+            <div class="input-group">
+                <input type="text" id="lastName" placeholder="Last Name">
+                <span class="error" id="lNameError"></span>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <input type="number" id="phone" placeholder="Phone Number">
+                <span class="error" id="phoneError"></span>
+            </div>
+            <div class="input-group">
+                <input type="number" id="age" placeholder="Age">
+                <span class="error" id="ageError"></span>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <select id="nationality">
+                    <option value="">Select Nationality</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span class="error" id="natError"></span>
+            </div>
+            <div class="input-group">
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <span class="error" id="genderError"></span>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address">
+                <span class="error" id="emailError"></span>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password">
+                <span class="error" id="passError"></span>
+            </div>
+        </div>
+
+        <div class="input-row full-width">
+            <div class="input-group">
+                <textarea id="address" placeholder="Residential Address"></textarea>
+                <span class="error" id="addrError"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign Up</button>
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
